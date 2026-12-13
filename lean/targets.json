@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "5f17056b75c1f74113eebc62928a7fa58562d5389f4ec4fd4764b6320e0f27ae",
-      "source": {
-        "revision": "e77b750c4f07c2481952edb9d970c343eb2d0d7d",
-        "path": "README.md",
-        "sha256": "503be1fb7379602753e0110a6acc46d5a134729a8adc7111f115207c5554b6ce",
-        "authors": [
-          "Lean4Human contributors"
-        ],
-        "locator": "https://github.com/the-omega-institute/lean4human/blob/80ebbf672278f36116087db17fd6470ee2a0686b/api/tests/publishing.rs#L72-L91 (fixture)",
-        "prior_credit": "This staging example applies the standard distributive law for integer multiplication over addition."
-      },
       "reading": {
         "en": {
           "statement": "For all integers $v,t_1,t_2$, prove that $v(t_1+t_2)=vt_1+vt_2$.",
@@ -35,7 +23,43 @@
           "title": "预发布验收：匀速运动的位移可加性",
           "value": "两个带符号的时间增量对应的位移之和，等于以同一速度在总时间增量内产生的位移。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The formula includes negative velocities, zero increments, and opposite increments that cancel each other.",
+        "correspondence": {
+          "conclusion": "The displacement over the sum of the increments equals the sum of the two individual displacements.",
+          "correspondence": "The displayed equality and the body of wishpool_target_prop match term for term, with the specified integer quantifiers.",
+          "definitions": "The product of constant integer velocity and a signed integer time increment is the signed displacement.",
+          "hypotheses": "All three products use the same velocity v. Neither increment needs to be positive or even nonzero.",
+          "reviewer": "site-review-euqzO_KBDPanNAjFwvCQxYR9O2X2K0hbOSMeFvQoS_0",
+          "scope": "The result concerns signed displacement for two intervals. It makes no statement about distance or acceleration.",
+          "source_statement": "The fixed source requires the distributive identity for one constant velocity and two signed integer increments."
+        },
+        "dependencies": "Mathlib supplies ordinary integer addition, multiplication and equality. The target uses no additional physical assumptions.",
+        "domains": "The velocity v and both signed increments t₁ and t₂ range over the integers, with no bounds or side conditions.",
+        "evidence": {
+          "audit_sha256": "12c6044fa9b39acc603b6f9a54f68de805810299c2ac0e5b1aa69e6f4e15e145",
+          "owner_pull_request": 1,
+          "proposal_sha256": "786db35a7c6bab6e48fe91f14ab95bdb5e721d5ec4e9f5aaafcee55a414a9e92"
+        },
+        "nonvacuity": "The variables are unrestricted. With v = 2, t₁ = 3 and t₂ = -1, each side evaluates to 4.",
+        "preparer": "site-publication-e77b750c4f07c2481952edb9d970c343eb2d0d7d",
+        "reviewer": "site-review-euqzO_KBDPanNAjFwvCQxYR9O2X2K0hbOSMeFvQoS_0",
+        "source_sha256": "503be1fb7379602753e0110a6acc46d5a134729a8adc7111f115207c5554b6ce",
+        "target_digest": "5f17056b75c1f74113eebc62928a7fa58562d5389f4ec4fd4764b6320e0f27ae"
+      },
+      "source": {
+        "authors": [
+          "Lean4Human contributors"
+        ],
+        "locator": "https://github.com/the-omega-institute/lean4human/blob/80ebbf672278f36116087db17fd6470ee2a0686b/api/tests/publishing.rs#L72-L91 (fixture)",
+        "path": "README.md",
+        "prior_credit": "This staging example applies the standard distributive law for integer multiplication over addition.",
+        "revision": "e77b750c4f07c2481952edb9d970c343eb2d0d7d",
+        "sha256": "503be1fb7379602753e0110a6acc46d5a134729a8adc7111f115207c5554b6ce"
+      },
+      "state": "ready",
+      "target_digest": "5f17056b75c1f74113eebc62928a7fa58562d5389f4ec4fd4764b6320e0f27ae"
     }
   }
 }
