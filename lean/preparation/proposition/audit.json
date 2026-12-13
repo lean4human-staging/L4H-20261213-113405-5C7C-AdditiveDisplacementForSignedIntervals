@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formula includes negative velocities, zero increments, and opposite increments that cancel each other.",
+      "clause": "displacement",
+      "conclusion": "The displacement over the sum of the increments equals the sum of the two individual displacements.",
+      "definitions": "The product of constant integer velocity and a signed integer time increment is the signed displacement.",
+      "dependencies": "Mathlib supplies ordinary integer addition, multiplication and equality. The target uses no additional physical assumptions.",
+      "hypotheses": "All three products use the same velocity v. Neither increment needs to be positive or even nonzero.",
+      "nonvacuity": "The variables are unrestricted. With v = 2, t₁ = 3 and t₂ = -1, each side evaluates to 4.",
+      "quantifiers": "The velocity v and both signed increments t₁ and t₂ range over the integers, with no bounds or side conditions.",
+      "scope_and_credit": "The fixed source credits Lean4Human contributors for the example and identifies the classical distributive law as prior knowledge.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "786db35a7c6bab6e48fe91f14ab95bdb5e721d5ec4e9f5aaafcee55a414a9e92",
+  "repository": "lean4human-staging/L4H-20261213-113405-5C7C-AdditiveDisplacementForSignedIntervals",
+  "reviewer_operation": "site-review-euqzO_KBDPanNAjFwvCQxYR9O2X2K0hbOSMeFvQoS_0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the pinned fixture, the generated README, the bilingual registration, and the exact Lean source. Each asks for the same equality for all three integer variables at a common velocity. There are no hidden positivity assumptions and no omitted claims or additional constructions.",
+  "source_digest": "503be1fb7379602753e0110a6acc46d5a134729a8adc7111f115207c5554b6ce",
+  "target_id": "proposition"
+}
