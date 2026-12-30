@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Signed displacement at constant velocity (staging test)},
+  pdfauthor={River; The Omega Institute},
+  pdfsubject={Synthetic staging exercise; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\title{Signed displacement at constant velocity (staging test)}
+\author{River\\\small Synthetic test identity
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This synthetic staging note explains why displacement at a fixed integer
+velocity is additive for signed integer time increments. The accepted
+Lean proof applies the existing distributive law for integers. We claim
+no new mathematical result.
+\end{abstract}
+
+\section{A reversal of time}
+A clock advances five ticks, then moves back two. At a velocity of
+$-3$ units per tick the two signed displacements are $-15$ and $6$.
+Their sum is $-9$, the displacement for a net advance of three ticks.
+The question in \href{https://github.com/the-omega-institute/lean4human/blob/80ebbf672278f36116087db17fd6470ee2a0686b/api/tests/publishing.rs\#L72-L91}{Lean4Human's staging example}
+asks whether this agreement always holds.
+
+\begin{theorem}
+For every $v\in\mathbb Z$, define $d_v(t)=vt$ on $\mathbb Z$.
+For any $s,t\in\mathbb Z$, we have $d_v(s+t)=d_v(s)+d_v(t)$.
+\end{theorem}
+\begin{proof}
+Integer multiplication distributes over addition, so
+$d_v(s+t)=v(s+t)=vs+vt=d_v(s)+d_v(t)$.
+Both products use the same velocity. The law holds for negative
+integers and zero, so it includes $t=-s$ and $v=0$.
+\end{proof}
+
+\paragraph{Proof record.}
+The \href{https://github.com/lean4human-staging/L4H-20261213-113405-5C7C-AdditiveDisplacementForSignedIntervals/blob/24b560950f5ca73dc89e14791e4782bbfef3774d/lean/targets/proposition/Target.lean}{formal target}
+quantifies over three integers. The
+\href{https://github.com/lean4human-staging/L4H-20261213-113405-5C7C-AdditiveDisplacementForSignedIntervals/blob/24b560950f5ca73dc89e14791e4782bbfef3774d/lean/proofs/proposition/Solution.lean}{proof submitted by loning}
+in \href{https://github.com/lean4human-staging/L4H-20261213-113405-5C7C-AdditiveDisplacementForSignedIntervals/pull/2}{PR 2}
+was prepared with Codex and applies
+\href{https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Data/Int/Lemmas.lean\#L493}{\texttt{Int.mul\_add} in Lean 4.35.0}.
+The \href{https://github.com/lean4human-staging/L4H-20261213-113405-5C7C-AdditiveDisplacementForSignedIntervals/actions/runs/51451263977/attempts/1}{successful check}
+covers that identity. The physical interpretation and this exposition
+are outside its scope.
+
+\paragraph{Contributions and scope.}
+River is the synthetic corresponding-author role for this test.
+Codex (GPT-6) drafted the example and exposition using Lean4Human's
+\href{https://github.com/the-omega-institute/lean4human-agent-skills/blob/e7f7bd5f9e793b1a601e7414e3b73db0869581e2/skills/lean4human-pr-paper/SKILL.md}{PR Paper skill (e7f7bd5f)}.
+Through The Omega Institute's workflow, Codex compared
+the signed domain and constant velocity assumption with the formal
+target, checked the cited law and verified the cancellation case.
+The test uses the existing solution and makes no claim of human review.
+The test submitter handles questions and corrections via the
+\href{https://github.com/lean4human-staging/L4H-20261213-113405-5C7C-AdditiveDisplacementForSignedIntervals/issues}{topic repository}.
+
+\smallskip
+\noindent\small Synthetic staging exercise.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"Signed displacement at constant velocity (staging test)","abstract":"This synthetic staging note explains why displacement at a fixed integer velocity is additive for signed integer time increments. The accepted Lean proof applies the existing distributive law for integers. We claim no new mathematical result.","authors":[{"family":"River","contribution":"River is a synthetic test role. Codex drafted the signed-increment example and the exposition. The staging submitter handles corrections."}],"project_contribution":"Through The Omega Institute workflow, Codex compared the constant-velocity assumption and signed integer domain with the formal target, checked the cited distributive law and verified cancellation.","ai_use":"Codex (gpt-6) used Lean4Human PR Paper at e7f7bd5f to draft and check this synthetic exercise from an existing proof prepared with Codex. Lean4Human provides proof checks and the isolated PDF build. No human or independent peer review is claimed."}
