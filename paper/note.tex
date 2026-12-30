@@ -4,11 +4,11 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 \usepackage{xurl}
-\hypersetup{pdftitle={Signed displacement at constant velocity (staging test)},
+\hypersetup{pdftitle={Signed displacement and cancellation (staging revision)},
   pdfauthor={River; The Omega Institute},
   pdfsubject={Synthetic staging exercise; CC BY 4.0}}
 \newtheorem{theorem}{Theorem}
-\title{Signed displacement at constant velocity (staging test)}
+\title{Signed displacement and cancellation (staging revision)}
 \author{River\\\small Synthetic test identity
 \and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
 \date{30 December 2026}
@@ -17,8 +17,8 @@
 \begin{abstract}
 This synthetic staging note explains why displacement at a fixed integer
 velocity is additive for signed integer time increments. The accepted
-Lean proof applies the existing distributive law for integers. We claim
-no new mathematical result.
+Lean proof applies the existing distributive law for integers. We also
+explain how opposite increments cancel. We claim no new result.
 \end{abstract}
 
 \section{A reversal of time}
@@ -38,6 +38,11 @@ $d_v(s+t)=v(s+t)=vs+vt=d_v(s)+d_v(t)$.
 Both products use the same velocity. The law holds for negative
 integers and zero, so it includes $t=-s$ and $v=0$.
 \end{proof}
+
+\paragraph{Cancellation.}
+If $v\ne0$, the product $v(s+t)$ vanishes exactly when $t=-s$,
+since the integers have no zero divisors. When $v=0$ every pair gives
+zero. This additional observation is outside the cited Lean check.
 
 \paragraph{Proof record.}
 The \href{https://github.com/lean4human-staging/L4H-20261213-113405-5C7C-AdditiveDisplacementForSignedIntervals/blob/24b560950f5ca73dc89e14791e4782bbfef3774d/lean/targets/proposition/Target.lean}{formal target}
@@ -65,4 +70,4 @@ The test submitter handles questions and corrections via the
 \noindent\small Synthetic staging exercise.
 Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
 \end{document}
-% Lean4Human-Zenodo-v1 {"title":"Signed displacement at constant velocity (staging test)","abstract":"This synthetic staging note explains why displacement at a fixed integer velocity is additive for signed integer time increments. The accepted Lean proof applies the existing distributive law for integers. We claim no new mathematical result.","authors":[{"family":"River","contribution":"River is a synthetic test role. Codex drafted the signed-increment example and the exposition. The staging submitter handles corrections."}],"project_contribution":"Through The Omega Institute workflow, Codex compared the constant-velocity assumption and signed integer domain with the formal target, checked the cited distributive law and verified cancellation.","ai_use":"Codex (gpt-6) used Lean4Human PR Paper at e7f7bd5f to draft and check this synthetic exercise from an existing proof prepared with Codex. Lean4Human provides proof checks and the isolated PDF build. No human or independent peer review is claimed."}
+% Lean4Human-Zenodo-v1 {"title":"Signed displacement and cancellation (staging revision)","abstract":"This synthetic staging note explains why displacement at a fixed integer velocity is additive for signed integer time increments. The accepted Lean proof applies the existing distributive law for integers. We also explain how opposite increments cancel. We claim no new result.","authors":[{"family":"River","contribution":"River is a synthetic test role. Codex drafted the signed-increment example and the exposition. The staging submitter handles corrections. This revision separately explains why nonzero velocity is required for the converse."}],"project_contribution":"Through The Omega Institute workflow, Codex compared the constant-velocity assumption and signed integer domain with the formal target, checked the cited distributive law and verified cancellation.","ai_use":"Codex (gpt-6) used Lean4Human PR Paper at e7f7bd5f to draft and check this synthetic exercise from an existing proof prepared with Codex. Lean4Human provides proof checks and the isolated PDF build. No human or independent peer review is claimed."}
